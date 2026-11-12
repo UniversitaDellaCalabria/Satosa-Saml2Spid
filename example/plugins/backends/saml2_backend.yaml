@@ -5,7 +5,7 @@ config:
 
   # make metadata downloadable from entityid url
   entityid_endpoint: true
-
+  mirror_force_authn: true
   sp_config:
     key_file: !ENV SATOSA_PRIVATE_KEY
     cert_file: !ENV SATOSA_PUBLIC_KEY
