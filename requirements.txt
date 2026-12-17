@@ -29,3 +29,5 @@ git+https://github.com/UniversitaDellaCalabria/SATOSA-uniExt.git
 # pyMultiLdap
 # git+https://github.com/peppelinux/pyMultiLDAP.git
 git+https://github.com/UniversitaDellaCalabria/pyMultiLDAP.git
+
+pytz
