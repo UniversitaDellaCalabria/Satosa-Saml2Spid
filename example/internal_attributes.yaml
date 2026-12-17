@@ -4,28 +4,33 @@ attributes:
     orcid: [addresses.str]
     saml: [postaladdress, address]
     openid4vp: [address]
+  cn:
+    saml: [cn]
   displayname:
     openid: [nickname]
     orcid: [name.credit-name]
     github: [login]
-    saml: [displayName, familyname, FamilyName, familyName]
+    saml: [displayName]
   edupersontargetedid:
     facebook: [id]
     linkedin: [id]
     orcid: [orcid]
     github: [id]
     openid: [sub]
-    saml: [eduPersonTargetedID, eduPersonTargetedId, spidCode, sub, id, fiscalNumber]
+    #~ saml: [eduPersonTargetedID, eduPersonTargetedId, spidCode, sub, id, fiscalNumber]
+    saml: [eduPersonTargetedID, eduPersonTargetedId, edupersontargetedid, spidCode, sub, id, fiscalNumber]
     openid4vp: [sub]
   edupersonprincipalname:
     saml: [eduPersonPrincipalName]
   edupersonscopedaffiliation:
     saml: [eduPersonScopedAffiliation]
-  edupersonentilement:
+  edupersonentitlement:
     saml: [eduPersonEntitlement]
   schacpersonaluniqueid:
-    saml: [schacPersonalUniqueID, fiscalNumber]
+    #~ saml: [schacPersonalUniqueID, fiscalNumber]
+    saml: [schacPersonalUniqueID]
   schacpersonaluniquecode:
+    # saml: [urn:oid:1.3.6.1.4.1.25178.1.2.14, schacPersonalUniqueCode]
     saml: [schacPersonalUniqueCode]
   schachomeorganizationtype:
     saml: [schacHomeOrganizationType]
@@ -44,8 +49,8 @@ attributes:
     orcid: [emails.str]
     github: [email]
     openid: [email]
-    saml: [mail, email]
-    openid4vp: [mail, email]
+    saml: [mail] #, email]
+    openid4vp: [email, mail]
   name:
     facebook: [name]
     orcid: [name.credit-name]
@@ -61,10 +66,14 @@ attributes:
     saml: [sn, surname, familyName, FamilyName]
     openid4vp: [family_name]
   # spid related
+  spidCode:
+    openid: [spidCode, spidcode]
+    saml: [spidCode, spidcode]
   spidcode:
-    openid: [spidcode]
+    openid: [spidcode, spidCode]
     openid4vp: [sub]
-    saml: [spidCode]
+    #~ saml: [spidCode]
+    saml: [spidCode, spidcode]
 # decommentando questo la email rilasciata anche in caso di account linking sarà quella di spid
 # commentando: email sarà rilasciato in formato URI
   email:
@@ -73,8 +82,9 @@ attributes:
     orcid: [emails.str]
     github: [email]
     openid: [email]
-    openid4vp: [mail, email]
-    saml: [mail]
+    openid4vp: [email, mail]
+    #~ saml: [mail]
+    saml: [email]
   familyname:
     saml: [familyName, familyname, FamilyName]
   fiscalnumber:
@@ -103,6 +113,24 @@ attributes:
     saml: [mobilePhone]
   expirationDate:
     saml: [expirationDate]
+  # legacy unical related
+  codice_fiscale:
+    saml: [codice_fiscale]
+  matricola_dipendente:
+    saml: [matricola_dipendente]
+  matricola_studente:
+    saml: [matricola_studente]
+  externalIDPType:
+    saml: [externalIDPType]
+  externalIDPLoA:
+    saml: [externalIDPLoA]
+  uid:
+    saml: [uid]
+template_attributes:
+  displayname:
+    saml: ["${(context.get('displayname') or [givenname[0] + ' ' + surname[0]])[0]}"]
 # user identification mapping
+#~ user_id_from_attrs: [edupersontargetedid]
+#~ user_id_to_attr: spidcode
 user_id_from_attrs: [edupersontargetedid]
-user_id_to_attr: spidcode
+user_id_to_attr: edupersontargetedid

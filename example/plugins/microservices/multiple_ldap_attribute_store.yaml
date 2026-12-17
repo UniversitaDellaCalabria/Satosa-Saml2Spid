@@ -5,4 +5,12 @@ config:
   settings_path: /satosa_proxy/multildap/settings.py
   unique_attribute_to_match: schacpersonaluniqueid
   ldap_filter_operator: ':caseIgnoreMatch:='
-  #attributes_cache: true
+  only_backends: [spidSaml2, cieSaml2]
+  merge_attributes:
+    - schacPersonalUniqueCode
+    - eduPersonAffiliation
+    - eduPersonScopedAffiliation
+    - eduPersonEntitlement        # togli se gli entitlement dipendono dal ruolo
+  branch_priority: [ou=personale, ou=studenti]   # il primo vince su ePPN/uid/mail
+  attribute_map: 
+    sn: surname      # "quello che nell'LDAP si chiama sn, in SATOSA chiamalo surname"
